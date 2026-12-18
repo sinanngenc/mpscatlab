@@ -10,9 +10,9 @@ import warnings
 import numpy as np
 from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg, NavigationToolbar2QT
 from matplotlib.figure import Figure
-from PyQt5.QtCore import QThread, pyqtSignal
-from PyQt5.QtWidgets import (QApplication, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
-                             QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QMainWindow,
+from PyQt5.QtCore import QSize, Qt, QThread, QTimer, pyqtSignal
+from PyQt5.QtWidgets import (QApplication, QScrollArea, QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout,
+                             QGridLayout, QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMainWindow,
                              QMessageBox, QProgressBar, QPushButton, QSpinBox, QTableWidget, QTableWidgetItem,
                              QTabWidget, QTextEdit, QVBoxLayout, QWidget)
 
@@ -44,14 +44,22 @@ class Settings(QGroupBox):
         self.step = spin(0.005, 5, 0.05, 0.01, 3, " deg")
         self.preset.currentTextChanged.connect(self.apply_preset)
         self.ua, self.ub, self.uk = spin(1.0, 3.0, 1.50, 0.01, 4), spin(0, 0.1, 0.005, 0.001, 5, " um^2"), spin(0, 1, 0, 1e-4, 5)
-        lay = QGridLayout(self)
-        lay.addWidget(QLabel("Medium"), 0, 0); lay.addWidget(self.medium, 0, 1)
-        lay.addWidget(QLabel("Angles"), 0, 2); lay.addWidget(self.preset, 0, 3, 1, 3)
-        lay.addWidget(QLabel("0 to"), 1, 2); lay.addWidget(self.tmax, 1, 3)
-        lay.addWidget(QLabel("step"), 1, 4); lay.addWidget(self.step, 1, 5)
-        lay.addWidget(QLabel("User material n = A + B/lam^2 + ik:  A"), 2, 0, 1, 2); lay.addWidget(self.ua, 2, 2)
-        lay.addWidget(QLabel("B"), 2, 3); lay.addWidget(self.ub, 2, 4)
-        lay.addWidget(QLabel("k"), 2, 5); lay.addWidget(self.uk, 2, 6)
+        lay = QVBoxLayout(self)
+
+        def row(*pairs):
+            # each label sits directly left of its field; pairs are separated by a wider gap
+            h = QHBoxLayout()
+            for i, (text, w) in enumerate(pairs):
+                if i:
+                    h.addSpacing(24)
+                if text:
+                    h.addWidget(QLabel(text)); h.addSpacing(4)
+                h.addWidget(w)
+            h.addStretch(1)
+            lay.addLayout(h)
+
+        row(("Medium", self.medium), ("Angles", self.preset), ("0 to", self.tmax), ("step", self.step))
+        row(("User material  n = A + B/\u03bb\u00b2 + ik:   A", self.ua), ("B", self.ub), ("k", self.uk))
         self.apply_preset(self.preset.currentText())
 
     def apply_preset(self, name):
@@ -85,7 +93,8 @@ class Plot(QWidget):
     def __init__(self):
         super().__init__()
         self.fig = Figure(figsize=(6, 4), tight_layout=True)
-        self.canvas = FigureCanvasQTAgg(self.fig)
+        self.canvas = FigureCanvasQTAgg(self.fig); self.canvas.setMinimumSize(320, 320)
+        self.canvas.mpl_connect("resize_event", lambda e: self.mode.currentText() == "Polar" and self.redraw())
         self.mode = QComboBox(); self.mode.addItems(["Cartesian", "Polar"])
         self.mirror = QCheckBox("Mirror (-theta)"); self.mirror.setChecked(True)
         self.mirror.setToolTip("Unpolarized scattering from spheres and randomly oriented particles is symmetric about the beam axis")
@@ -94,7 +103,8 @@ class Plot(QWidget):
         for w in (self.mode, self.mirror, self.decades):
             (w.currentIndexChanged if isinstance(w, QComboBox) else
              w.stateChanged if isinstance(w, QCheckBox) else w.valueChanged).connect(self.redraw)
-        bar = QHBoxLayout(); bar.addWidget(NavigationToolbar2QT(self.canvas, self)); bar.addStretch()
+        tb = NavigationToolbar2QT(self.canvas, self); tb.setIconSize(QSize(18, 18))   # compact matplotlib toolbar
+        bar = QHBoxLayout(); bar.addWidget(tb); bar.addStretch()
         bar.addWidget(QLabel("View")); bar.addWidget(self.mode); bar.addWidget(self.mirror); bar.addWidget(self.decades)
         lay = QVBoxLayout(self); lay.addLayout(bar); lay.addWidget(self.canvas)
         self.last = None
@@ -126,7 +136,8 @@ class Plot(QWidget):
                 if self.mirror.isChecked():
                     ax.plot(-np.radians(th), r, "-", color=COLORS.get(lam, "k"), lw=1.0)
             ax.set_theta_zero_location("E")            # forward direction (0 deg) to the right, beam along +x
-            tmax = float(th.max())
+            # angular window (pixel centres stop half a pixel short of it, e.g. 179.9 for a 0-180 deg window)
+            tmax = min(180.0, float(np.ceil(th.max() - 1e-6)))
             ax.set_thetamin(-tmax if self.mirror.isChecked() else 0); ax.set_thetamax(tmax)
             ax.set_rlim(0, dec)
             ticks = list(range(0, dec + 1, max(1, dec // 4)))
@@ -143,7 +154,9 @@ class Plot(QWidget):
         ax.set_title(title, fontsize=10)
         if curves:
             if polar:
-                ax.legend(fontsize=8, loc="lower left", bbox_to_anchor=(-0.32, -0.08), frameon=False)
+                w_in, h_in = self.fig.get_size_inches()   # free corner: below the circle when tall, beside the title when wide
+                self.fig.legend(*ax.get_legend_handles_labels(), fontsize=8, frameon=False,
+                                loc="lower left" if h_in > 1.15 * w_in else "upper left")
             else:
                 ax.legend(fontsize=8)
         self.canvas.draw_idle()
@@ -166,7 +179,7 @@ def spheroid_profiles(state, mat, d, k, angles):
     """Nearest library entry, interpolated onto the requested angles (must lie inside the library grid)."""
     lib = state.get("spheroids")
     if lib is None:
-        raise ValueError("Load a spheroid library (Materials tab) to use shape index k != 0.")
+        raise ValueError("Shape index k != 0 needs a T-matrix spheroid library. In the Materials tab, load the folder testrun/input_tmatrix_subset (PS, 2.0-4.5 um, k = 0 and 3) or the full library from doi:10.5281/zenodo.24417949.")
     if angles.min() < lib.angles_deg.min() - 1e-9 or angles.max() > lib.angles_deg.max() + 1e-9:
         raise ValueError(f"The loaded spheroid library covers {lib.angles_deg.min():g}-{lib.angles_deg.max():g} deg, "
                          f"not the selected 0-{angles.max():g} deg. A library computed from 0 deg is needed.")
@@ -206,10 +219,21 @@ class ForwardTab(QWidget):
         lay = QHBoxLayout(self); w = QWidget(); w.setLayout(left); w.setFixedWidth(380)
         lay.addWidget(w); lay.addWidget(self.plot)
         self.last = None
+        # recompute automatically (debounced) whenever a particle or optical-setup input changes
+        self.timer = QTimer(self); self.timer.setSingleShot(True); self.timer.setInterval(250)
+        self.timer.timeout.connect(lambda: self.compute(auto=True))
+        for w in (self.mat, self.s.medium, self.s.preset):
+            w.currentIndexChanged.connect(self.timer.start)
+        for w in (self.d, self.cv, self.k, self.s.tmax, self.s.step, self.s.ua, self.s.ub, self.s.uk):
+            w.valueChanged.connect(self.timer.start)
+        for c in self.lam.values():
+            c.stateChanged.connect(self.timer.start)
+        self.timer.start()
 
-    def compute(self):
+    def compute(self, auto=False):
         lams = [l for l, c in self.lam.items() if c.isChecked()]
         if not lams:
+            self.plot.last = None; self.plot.redraw(); self.info.setText("Select at least one wavelength.")
             return
         name, d, k = self.mat.currentText(), self.d.value(), self.k.value()
         th = self.s.angles(); w = self.s.n_medium(lams); n = self.s.material(name).n(np.array(lams))
@@ -225,7 +249,11 @@ class ForwardTab(QWidget):
             try:
                 Z, dn, eps = spheroid_profiles(self.state, name, d, k, th)
             except ValueError as e:
-                QMessageBox.information(self, "Spheroid library", str(e)); return
+                if auto:   # no pop-up while the user is still editing inputs
+                    self.info.setText(str(e))
+                else:
+                    QMessageBox.information(self, "Spheroid library", str(e))
+                return
             data = {l: Z[WAVELENGTHS.index(l)] for l in lams}
             src = f"T-matrix library, nearest d = {dn:.2f} um, AR = {eps:.2f}"
             note = "\nSize CV not applied to library entries."
@@ -518,12 +546,12 @@ class MaterialsTab(QWidget):
                                    f"{m.lam_min_um*1000:.0f}-{m.lam_max_um*1000:.0f}", ref[:200]]):
                 t.setItem(r, c, QTableWidgetItem(v))
         t.horizontalHeader().setSectionResizeMode(5, QHeaderView.Stretch)
-        b = QPushButton("Load spheroid library folder (shapebias_sim results/)"); b.clicked.connect(self.load)
+        b = QPushButton("Load T-matrix spheroid library folder"); b.clicked.connect(self.load)
         self.status = QLabel("No spheroid library loaded: shape index k = 0 only.")
         lay = QVBoxLayout(self); lay.addWidget(t); lay.addWidget(b); lay.addWidget(self.status)
 
     def load(self):
-        path = QFileDialog.getExistingDirectory(self, "shapebias_sim results folder")
+        path = QFileDialog.getExistingDirectory(self, "Folder with library_<material>.npz files")
         if path:
             self.load_path(path)
 
@@ -547,15 +575,22 @@ class Main(QMainWindow):
         tabs = QTabWidget()
         self.fwd = ForwardTab(self.state, self.settings); self.inv = InverseTab(self.state, self.settings)
         self.ens = EnsembleTab(self.settings); self.mat = MaterialsTab(self.state)
-        tabs.addTab(self.fwd, "Forward model"); tabs.addTab(self.inv, "Inverse"); tabs.addTab(self.ens, "Ensemble")
-        tabs.addTab(self.mat, "Materials")
+        for wdg, name in ((self.fwd, "Forward model"), (self.inv, "Inverse"), (self.ens, "Ensemble"), (self.mat, "Materials")):
+            sc = QScrollArea(); sc.setWidgetResizable(True); sc.setWidget(wdg)   # small screens: scroll instead of clipping
+            tabs.addTab(sc, name)
         self.tabs = tabs
         c = QWidget(); v = QVBoxLayout(c); v.addWidget(self.settings); v.addWidget(tabs, 1)
         self.setCentralWidget(c)
+        scr = QApplication.primaryScreen().availableGeometry()   # fit the window to the usable screen area
+        w, h = min(1280, int(scr.width() * 0.95)), min(860, int(scr.height() * 0.92))
+        self.resize(w, h); self.move(scr.left() + (scr.width() - w) // 2, scr.top() + (scr.height() - h) // 2)
         self.statusBar().showMessage(f"Mie backend: miepython ({'numba JIT' if forward.JIT else 'pure Python'})")
 
 
 def main():
+    # sharp rendering on high-density (Retina) displays; must be set before the QApplication exists
+    QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
+    QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
     app = QApplication(sys.argv)
     w = Main(); w.show()
     sys.exit(app.exec_())

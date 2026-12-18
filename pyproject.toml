@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mpscatlab"
-version = "0.14.0"
+version = "0.14.1"
 description = "Open-source angular light scattering engine for microplastic characterization: forward Mie and spheroid T-matrix libraries, ML inversion, mismatch flag and conformal intervals."
 readme = "README.md"
 license = {text = "MIT"}

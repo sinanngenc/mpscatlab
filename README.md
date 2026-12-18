@@ -7,7 +7,7 @@ angular light scattering by microplastic particles: Mie (homogeneous and coated 
 distributions), precomputed T-matrix libraries for non-spherical particles, size / polymer / index-group
 inversion with a calibrated model-mismatch flag, a shape diagnostic, split-conformal size intervals and
 polymer sets, material-free n(lambda) retrieval, ensemble size distributions, and a classical Mie fit
-for comparison. Version 0.14.
+for comparison. Version 0.14.1.
 
 ## Install
 

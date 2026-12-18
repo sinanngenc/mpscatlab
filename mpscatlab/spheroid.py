@@ -43,8 +43,11 @@ def load(results_dir, materials=("PS", "PMMA", "PET", "PC")):
     """Read library_<material>.npz spheroid T-matrix libraries (shapebias_sim merge output)."""
     parts = []
     for m in materials:
-        z = np.load(Path(results_dir) / f"library_{m}.npz", allow_pickle=False)
-        parts.append((m, z))
+        f = Path(results_dir) / f"library_{m}.npz"
+        if f.exists():                      # load whatever materials the folder holds
+            parts.append((m, np.load(f, allow_pickle=False)))
+    if not parts:
+        raise FileNotFoundError(f"no library_<material>.npz files in {results_dir}")
     first = parts[0][1]
     cat = lambda key: np.concatenate([z[key] for _, z in parts])
     return SpheroidLibrary(
