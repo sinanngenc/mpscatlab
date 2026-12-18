@@ -87,20 +87,20 @@ def fig_performance():
     hw = [np.median(100 * (hi / dp - 1)[(d >= a) & (d < b)]) for a, b in zip(eb[:-1], eb[1:])]
     ax.fill_between(em, -np.array(hw), hw, color=C[0], alpha=0.18, lw=0, label="median 90 % interval half-width")
     ax.scatter(d, 100 * (dp / d - 1), s=3, color=C[0], lw=0, label="estimate")
-    ax.set_xscale("log"); ax.set_ylim(-9, 6); ax.set_xlabel(r"true diameter ($\mu$m)"); ax.set_ylabel("size error (%)"); ax.legend(loc="lower left", fontsize=6, ncol=2)
+    ax.set_xscale("log"); ax.set_ylim(-14, 7); ax.set_yticks([-5, 0, 5]); ax.set_xlabel(r"true diameter ($\mu$m)"); ax.set_ylabel("size error (%)"); ax.legend(loc="lower center", fontsize=5.5, ncol=1, framealpha=0.95, markerscale=2, handlelength=1.2)
     lab(ax, "(a)")
     ax = axs[1]; edges = np.geomspace(0.1, 100, 7); mid = np.sqrt(edges[1:] * edges[:-1])
     acc = [np.mean(z["grp"][(d >= a) & (d < b)] == z["true_grp"][(d >= a) & (d < b)]) for a, b in zip(edges[:-1], edges[1:])]
     cov = [np.mean(((d >= lo) & (d <= hi))[(d >= a) & (d < b)]) for a, b in zip(edges[:-1], edges[1:])]
     ax.plot(mid, 100 * np.array(acc), "o-", color=C[6], ms=3, label="index group correct")
     ax.plot(mid, 100 * np.array(cov), "s-", color=C[0], ms=3, label="interval covers truth")
-    ax.axhline(90, color=INK2, lw=0.8, ls=":"); ax.set_xscale("log"); ax.set_ylim(60, 101)
+    ax.axhline(90, color=INK2, lw=0.8, ls=":"); ax.set_xscale("log"); ax.set_ylim(55, 101)
     ax.set_xlabel(r"true diameter ($\mu$m)"); ax.set_ylabel("rate (%)"); ax.legend(loc="lower right", fontsize=6); lab(ax, "(b)")
     ax = axs[2]; gs = crb["group_separation"]; ds = np.array([float(k) for k in gs])
     for k, pair in enumerate(sorted(next(iter(gs.values())))):
         ax.semilogy(ds, [gs[str(x) if str(x) in gs else f"{x:g}"][pair] for x in ds], "o-", ms=3, color=C[k], label=pair.replace(" (aromatic)", ""))
     ax.axhline(3, color=INK2, lw=0.8, ls=":"); ax.set_xscale("log"); ax.set_xlabel(r"diameter ($\mu$m)"); ax.set_ylabel(r"group separation ($\sigma$)")
-    ax.legend(loc="lower right", fontsize=6); lab(ax, "(c)")
+    ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.27), fontsize=6); lab(ax, "(c)")
     fig.tight_layout(); save(fig, "fig3_performance.pdf")
 
 
