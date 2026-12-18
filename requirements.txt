@@ -1,0 +1,8 @@
+numpy
+scipy
+scikit-learn
+miepython>=3.3
+numba
+PyYAML
+matplotlib
+PyQt5

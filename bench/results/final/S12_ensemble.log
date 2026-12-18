@@ -1,0 +1,29 @@
+measurement grids 166s
+kernels 334s
+{'material': 'PS', 'median_um': 0.5, 'sigma_g': 1.2, 'Dv50_rel_err': -0.03642018150894529, 'sigma_g_rel_err': 0.010774456644748446, 'residual_rms': 0.023773305827177585, 'Dv50_rel_err_sd': 0.00030748717073696293} 334s
+{'material': 'PS', 'median_um': 0.5, 'sigma_g': 1.5, 'Dv50_rel_err': -0.03866961579153979, 'sigma_g_rel_err': 0.006999827168093479, 'residual_rms': 0.021855645921450104, 'Dv50_rel_err_sd': 0.000410735971503558} 335s
+{'material': 'PS', 'median_um': 2.0, 'sigma_g': 1.2, 'Dv50_rel_err': -0.03718390964428153, 'sigma_g_rel_err': 0.033849821478997434, 'residual_rms': 0.022211847991781664, 'Dv50_rel_err_sd': 0.00025617914141573816} 335s
+{'material': 'PS', 'median_um': 2.0, 'sigma_g': 1.5, 'Dv50_rel_err': -0.016688641801352284, 'sigma_g_rel_err': 0.02469065581776153, 'residual_rms': 0.022937134249078294, 'Dv50_rel_err_sd': 0.00806214402458682} 336s
+{'material': 'PS', 'median_um': 2.0, 'sigma_g': 2.0, 'Dv50_rel_err': 0.03166428399324824, 'sigma_g_rel_err': 0.06984542776234466, 'residual_rms': 0.02254071704638634, 'Dv50_rel_err_sd': 0.002277936475477293} 337s
+{'material': 'PS', 'median_um': 5.0, 'sigma_g': 1.2, 'Dv50_rel_err': -0.026133034777988156, 'sigma_g_rel_err': 0.02277955333106559, 'residual_rms': 0.023455895788196002, 'Dv50_rel_err_sd': 0.0003462545998175319} 337s
+{'material': 'PS', 'median_um': 5.0, 'sigma_g': 1.5, 'Dv50_rel_err': 0.0061593558261997155, 'sigma_g_rel_err': 0.05141176712276082, 'residual_rms': 0.02287739685880716, 'Dv50_rel_err_sd': 0.0011733174287777003} 338s
+{'material': 'PS', 'median_um': 20.0, 'sigma_g': 1.2, 'Dv50_rel_err': -0.02431792933159264, 'sigma_g_rel_err': 0.01689360680493716, 'residual_rms': 0.025903637868818916, 'Dv50_rel_err_sd': 0.0002864514815151662} 338s
+{'material': 'PS', 'median_um': 20.0, 'sigma_g': 1.5, 'Dv50_rel_err': 0.021605121963900336, 'sigma_g_rel_err': 0.048318329307873276, 'residual_rms': 0.023984776940636044, 'Dv50_rel_err_sd': 0.002282446867970012} 338s
+{'material': 'PS+0.005', 'median_um': 0.5, 'sigma_g': 1.2, 'Dv50_rel_err': -0.03785192411876237, 'sigma_g_rel_err': 0.07105651980323476, 'residual_rms': 0.023792445416056993, 'Dv50_rel_err_sd': 0.0002657000028519982} 339s
+{'material': 'PS+0.005', 'median_um': 0.5, 'sigma_g': 1.5, 'Dv50_rel_err': -0.04702484259657713, 'sigma_g_rel_err': 0.05399894619240597, 'residual_rms': 0.02337356404183114, 'Dv50_rel_err_sd': 0.0009171161408520704} 340s
+{'material': 'PS+0.005', 'median_um': 2.0, 'sigma_g': 1.2, 'Dv50_rel_err': -0.012934626119415241, 'sigma_g_rel_err': 0.16974838262428124, 'residual_rms': 0.03628412878514076, 'Dv50_rel_err_sd': 0.00025129421129506917} 340s
+{'material': 'PS+0.005', 'median_um': 2.0, 'sigma_g': 1.5, 'Dv50_rel_err': -0.0010270821489018662, 'sigma_g_rel_err': 0.03470930480892109, 'residual_rms': 0.035476356717935226, 'Dv50_rel_err_sd': 0.00036335853313893766} 341s
+{'material': 'PS+0.005', 'median_um': 2.0, 'sigma_g': 2.0, 'Dv50_rel_err': 0.05022968183142784, 'sigma_g_rel_err': 0.1368099838940382, 'residual_rms': 0.047067901381819655, 'Dv50_rel_err_sd': 0.0022210016788523253} 342s
+{'material': 'PS+0.005', 'median_um': 5.0, 'sigma_g': 1.2, 'Dv50_rel_err': -0.02988845768922077, 'sigma_g_rel_err': 0.056552505340871084, 'residual_rms': 0.05334763780478811, 'Dv50_rel_err_sd': 0.000526843736274142} 342s
+{'material': 'PS+0.005', 'median_um': 5.0, 'sigma_g': 1.5, 'Dv50_rel_err': 0.06863270141609117, 'sigma_g_rel_err': 0.16828142608376795, 'residual_rms': 0.05805513959095901, 'Dv50_rel_err_sd': 0.0012463316707766925} 343s
+{'material': 'PS+0.005', 'median_um': 20.0, 'sigma_g': 1.2, 'Dv50_rel_err': 0.4002653472961204, 'sigma_g_rel_err': 0.45875960679313343, 'residual_rms': 0.1344234106139627, 'Dv50_rel_err_sd': 0.0005576246888510728} 343s
+{'material': 'PS+0.005', 'median_um': 20.0, 'sigma_g': 1.5, 'Dv50_rel_err': 0.45688313937419606, 'sigma_g_rel_err': 0.27141441399604993, 'residual_rms': 0.14752262995522292, 'Dv50_rel_err_sd': 0.0003596077978171933} 344s
+{'PS': [2.0, 1.3], 'PMMA': [8.0, 1.3], 'true_number_fraction_PS': 0.2, 'est': 0.3579181436197531, 'abs_err': 0.1579181436197531, 'residual_rms': 0.021622121458572223}
+{'PS': [5.0, 1.5], 'PMMA': [5.0, 1.5], 'true_number_fraction_PS': 0.2, 'est': 0.20637062637847953, 'abs_err': 0.006370626378479516, 'residual_rms': 0.021211492464705283}
+{'PS': [2.0, 1.3], 'PMMA': [8.0, 1.3], 'true_number_fraction_PS': 0.5, 'est': 0.7556426714395779, 'abs_err': 0.25564267143957786, 'residual_rms': 0.023938019962098506}
+{'PS': [5.0, 1.5], 'PMMA': [5.0, 1.5], 'true_number_fraction_PS': 0.5, 'est': 0.5037861934608533, 'abs_err': 0.0037861934608532932, 'residual_rms': 0.023246032881848514}
+{'PS': [2.0, 1.3], 'PMMA': [8.0, 1.3], 'true_number_fraction_PS': 0.8, 'est': 0.9262562453581435, 'abs_err': 0.1262562453581435, 'residual_rms': 0.02209997781405872}
+{'PS': [5.0, 1.5], 'PMMA': [5.0, 1.5], 'true_number_fraction_PS': 0.8, 'est': 0.5841740952245754, 'abs_err': 0.21582590477542463, 'residual_rms': 0.023622043070346377}
+{'mixture': 'PS 4.043/PS 7.989', 'fraction_MAE': 0.015933946332315638, 'fraction_max_err': 0.06207820496392891}
+{'mixture': 'PS 2/PMMA 10', 'fraction_MAE': 0.012714130592171255, 'fraction_max_err': 0.11106418834171156}
+done 349s

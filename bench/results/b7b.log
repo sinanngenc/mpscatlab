@@ -1,0 +1,15 @@
+hdr hdr {'median_err': 0.0035, 'material_acc': 0.872, 'flag': 0.06, 'cov_unflagged': 0.9489, 'median_err_unflagged': 0.0033}
+hdr hdr_12bit {'median_err': 0.0037, 'material_acc': 0.862, 'flag': 0.1, 'cov_unflagged': 0.9133, 'median_err_unflagged': 0.0035}
+hdr hdr_saturated_x10 {'median_err': 0.5238, 'material_acc': 0.668, 'flag': 1.0, 'cov_unflagged': None, 'median_err_unflagged': None}
+hdr hdr_background1% {'median_err': 0.0051, 'material_acc': 0.862, 'flag': 0.324, 'cov_unflagged': 0.9201, 'median_err_unflagged': 0.003}
+hdr hdr_offset+0.2 {'median_err': 0.0127, 'material_acc': 0.856, 'flag': 0.432, 'cov_unflagged': 0.7641, 'median_err_unflagged': 0.004}
+hdr hdr_offset-0.2 {'median_err': 0.0091, 'material_acc': 0.868, 'flag': 0.426, 'cov_unflagged': 0.77, 'median_err_unflagged': 0.0045}
+hdr single_16bit {'median_err': 0.086, 'material_acc': 0.528, 'flag': 0.658, 'cov_unflagged': 0.7778, 'median_err_unflagged': 0.0038}
+hdr+offset_aug hdr {'median_err': 0.0041, 'material_acc': 0.872, 'flag': 0.052, 'cov_unflagged': 0.9494, 'median_err_unflagged': 0.004}
+hdr+offset_aug hdr_12bit {'median_err': 0.0044, 'material_acc': 0.874, 'flag': 0.052, 'cov_unflagged': 0.9515, 'median_err_unflagged': 0.0043}
+hdr+offset_aug hdr_saturated_x10 {'median_err': 0.4437, 'material_acc': 0.666, 'flag': 1.0, 'cov_unflagged': None, 'median_err_unflagged': None}
+hdr+offset_aug hdr_background1% {'median_err': 0.0055, 'material_acc': 0.846, 'flag': 0.306, 'cov_unflagged': 0.9308, 'median_err_unflagged': 0.0033}
+hdr+offset_aug hdr_offset+0.2 {'median_err': 0.0055, 'material_acc': 0.876, 'flag': 0.052, 'cov_unflagged': 0.8755, 'median_err_unflagged': 0.0054}
+hdr+offset_aug hdr_offset-0.2 {'median_err': 0.0054, 'material_acc': 0.872, 'flag': 0.078, 'cov_unflagged': 0.9306, 'median_err_unflagged': 0.0051}
+hdr+offset_aug single_16bit {'median_err': 0.0629, 'material_acc': 0.558, 'flag': 0.656, 'cov_unflagged': 0.8605, 'median_err_unflagged': 0.0032}
+done 91 s

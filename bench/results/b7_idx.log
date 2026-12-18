@@ -1,0 +1,5 @@
+dn -0.01 {'median_err': 0.0068, 'material_acc': 0.63, 'flag': 0.61, 'cov_unflagged': 0.8974, 'median_err_unflagged': 0.0039} 44 s
+dn -0.005 {'median_err': 0.0046, 'material_acc': 0.76, 'flag': 0.42, 'cov_unflagged': 0.8621, 'median_err_unflagged': 0.0034} 74 s
+dn 0.005 {'median_err': 0.0052, 'material_acc': 0.81, 'flag': 0.45, 'cov_unflagged': 0.8909, 'median_err_unflagged': 0.0036} 103 s
+dn 0.01 {'median_err': 0.0106, 'material_acc': 0.77, 'flag': 0.67, 'cov_unflagged': 0.7879, 'median_err_unflagged': 0.0033} 132 s
+done 132 s

@@ -1,0 +1,9 @@
+<string>:11: UserWarning: angle step 0.050 deg > 0.043 deg needed for d = 100.0 um at 405.0 nm: interference rings will alias
+PC 78 s
+PET 155 s
+PMMA 234 s
+PS 307 s
+PVC 389 s
+melamine 472 s
+0-180 | 0.1-1 um: med|d err| 0.003, material acc 0.68, flagged 0.06 | 1-10 um: med|d err| 0.004, material acc 0.91, flagged 0.06 | 10-100 um: med|d err| 0.006, material acc 1.00, flagged 0.00
+0-90 | 0.1-1 um: med|d err| 0.003, material acc 0.61, flagged 0.00 | 1-10 um: med|d err| 0.005, material acc 0.90, flagged 0.08 | 10-100 um: med|d err| 0.005, material acc 0.92, flagged 0.00

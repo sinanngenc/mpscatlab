@@ -1,0 +1,424 @@
+{
+ "config": {
+  "polymers": [
+   "PC",
+   "PE",
+   "PET",
+   "PMMA",
+   "PP",
+   "PS",
+   "PVC"
+  ],
+  "index_bands": "materials.INDEX_BAND (default +/-0.01)",
+  "library": "per polymer: train 300 log-spaced 0.1-100 um + 200 log-uniform 0.1-1 um; cal 100 and test 100 log-uniform; CV 1-5 %",
+  "conformal": "normalized (per-tree spread) Mondrian split conformal; finite-sample flag threshold; temperature-calibrated probabilities",
+  "medium": "water 20 C (Daimon 2007)",
+  "wavelengths_nm": [
+   405.0,
+   450.0,
+   520.0,
+   650.0
+  ],
+  "angles": "0-180 deg, simulated 0.04 deg, 0.2 deg pixels",
+  "noise": "2 % per pixel",
+  "pca": 100,
+  "k_neighbors": 10,
+  "false_flag_rate": 0.05,
+  "alpha": 0.1
+ },
+ "deviation": "0.5 deg library grid, 5 polymers (no PE/PP T-matrix libraries)",
+ "spheres_flag": 0.037333333333333336,
+ "spheroids": {
+  "1": {
+   "flag": 0.124,
+   "auroc": 0.7993919999999999,
+   "median_size_err": 0.005594190678842703,
+   "coverage": 0.932
+  },
+  "2": {
+   "flag": 0.968,
+   "auroc": 0.9949706666666667,
+   "median_size_err": 0.021464704777307664,
+   "coverage": 0.8
+  },
+  "3": {
+   "flag": 1.0,
+   "auroc": 0.9997866666666667,
+   "median_size_err": 0.042813831068827746,
+   "coverage": 0.664
+  },
+  "4": {
+   "flag": 1.0,
+   "auroc": 0.9999786666666667,
+   "median_size_err": 0.07190713874930155,
+   "coverage": 0.504
+  },
+  "5": {
+   "flag": 1.0,
+   "auroc": 1.0,
+   "median_size_err": 0.09220678864463516,
+   "coverage": 0.432
+  },
+  "6": {
+   "flag": 1.0,
+   "auroc": 1.0,
+   "median_size_err": 0.11386729330941625,
+   "coverage": 0.432
+  }
+ },
+ "shapes": {
+  "C080": {
+   "flag": 1.0,
+   "auroc": 1.0,
+   "median_size_err": 0.0908803438871229,
+   "median_size_err_unflagged": null
+  },
+  "C100": {
+   "flag": 1.0,
+   "auroc": 1.0,
+   "median_size_err": 0.1038377676026771,
+   "median_size_err_unflagged": null
+  },
+  "C125": {
+   "flag": 1.0,
+   "auroc": 1.0,
+   "median_size_err": 0.07687449401149637,
+   "median_size_err_unflagged": null
+  },
+  "T4a": {
+   "flag": 0.86,
+   "auroc": 0.9711733333333332,
+   "median_size_err": 0.016314937500852222,
+   "median_size_err_unflagged": 0.010167584038740796
+  },
+  "T4b": {
+   "flag": 1.0,
+   "auroc": 0.99948,
+   "median_size_err": 0.04932790237757284,
+   "median_size_err_unflagged": null
+  },
+  "T6a": {
+   "flag": 0.58,
+   "auroc": 0.8919333333333332,
+   "median_size_err": 0.011211329548660498,
+   "median_size_err_unflagged": 0.006310775431043358
+  },
+  "T8a": {
+   "flag": 0.11,
+   "auroc": 0.5310466666666667,
+   "median_size_err": 0.004083834458250002,
+   "median_size_err_unflagged": 0.0035386339251001764
+  },
+  "T8b": {
+   "flag": 0.64,
+   "auroc": 0.9132799999999999,
+   "median_size_err": 0.02352991269027599,
+   "median_size_err_unflagged": 0.0037164426237615844
+  }
+ },
+ "size_dependence": {
+  "spheroid|k|=1": {
+   "1.3-2.4": {
+    "n": 104,
+    "flag": 0.1346153846153846,
+    "median_score": 0.8451293518706724,
+    "auroc": 0.8157000727978647
+   },
+   "2.4-3.6": {
+    "n": 68,
+    "flag": 0.16176470588235295,
+    "median_score": 0.8828335696740479,
+    "auroc": 0.8562091503267975
+   },
+   "3.6-6.2": {
+    "n": 78,
+    "flag": 0.07692307692307693,
+    "median_score": 0.9300531252179051,
+    "auroc": 0.8121824412146993
+   }
+  },
+  "spheroid|k|>=2": {
+   "1.3-2.4": {
+    "n": 617,
+    "flag": 0.9870340356564019,
+    "median_score": 1.97666156984269,
+    "auroc": 0.9988240647480175
+   },
+   "2.4-3.6": {
+    "n": 402,
+    "flag": 1.0,
+    "median_score": 2.2045609627261538,
+    "auroc": 0.9992053620784964
+   },
+   "3.6-6.2": {
+    "n": 231,
+    "flag": 1.0,
+    "median_score": 1.77769190787212,
+    "auroc": 0.9999601013425898
+   }
+  },
+  "C080": {
+   "1.3-2.4": {
+    "n": 109,
+    "flag": 1.0,
+    "median_score": 2.2747201822052108,
+    "auroc": 1.0
+   },
+   "2.4-3.6": {
+    "n": 72,
+    "flag": 1.0,
+    "median_score": 2.8384867883183316,
+    "auroc": 1.0
+   },
+   "3.6-6.2": {
+    "n": 19,
+    "flag": 1.0,
+    "median_score": 3.3266112612925194,
+    "auroc": 1.0
+   }
+  },
+  "C100": {
+   "1.3-2.4": {
+    "n": 93,
+    "flag": 1.0,
+    "median_score": 2.2646850320287477,
+    "auroc": 1.0
+   },
+   "2.4-3.6": {
+    "n": 58,
+    "flag": 1.0,
+    "median_score": 3.0148530818661294,
+    "auroc": 1.0
+   },
+   "3.6-6.2": {
+    "n": 49,
+    "flag": 1.0,
+    "median_score": 3.2118214240725225,
+    "auroc": 1.0
+   }
+  },
+  "C125": {
+   "1.3-2.4": {
+    "n": 114,
+    "flag": 1.0,
+    "median_score": 2.1402788432106634,
+    "auroc": 1.0
+   },
+   "2.4-3.6": {
+    "n": 62,
+    "flag": 1.0,
+    "median_score": 3.086373688341123,
+    "auroc": 1.0
+   },
+   "3.6-6.2": {
+    "n": 24,
+    "flag": 1.0,
+    "median_score": 3.5984961966938673,
+    "auroc": 1.0
+   }
+  },
+  "T4a": {
+   "1.3-2.4": {
+    "n": 79,
+    "flag": 0.6582278481012658,
+    "median_score": 1.06157637006598,
+    "auroc": 0.9569141077346963
+   },
+   "2.4-3.6": {
+    "n": 63,
+    "flag": 0.9841269841269841,
+    "median_score": 1.342061103226905,
+    "auroc": 0.9952233980011758
+   },
+   "3.6-6.2": {
+    "n": 58,
+    "flag": 1.0,
+    "median_score": 1.8995119234308793,
+    "auroc": 1.0
+   }
+  },
+  "T4b": {
+   "1.3-2.4": {
+    "n": 108,
+    "flag": 1.0,
+    "median_score": 1.5372324373075923,
+    "auroc": 0.9994450286248393
+   },
+   "2.4-3.6": {
+    "n": 69,
+    "flag": 1.0,
+    "median_score": 2.116528108130012,
+    "auroc": 1.0
+   },
+   "3.6-6.2": {
+    "n": 23,
+    "flag": 1.0,
+    "median_score": 2.536975491157403,
+    "auroc": 1.0
+   }
+  },
+  "T6a": {
+   "1.3-2.4": {
+    "n": 100,
+    "flag": 0.25,
+    "median_score": 0.9130255883905833,
+    "auroc": 0.8766246056782334
+   },
+   "2.4-3.6": {
+    "n": 78,
+    "flag": 0.8846153846153846,
+    "median_score": 1.2647489053436738,
+    "auroc": 0.9833214624881291
+   },
+   "3.6-6.2": {
+    "n": 22,
+    "flag": 1.0,
+    "median_score": 1.6246286900418347,
+    "auroc": 1.0
+   }
+  },
+  "T8a": {
+   "1.3-2.4": {
+    "n": 87,
+    "flag": 0.0,
+    "median_score": 0.6701172430283608,
+    "auroc": 0.4500525762355415
+   },
+   "2.4-3.6": {
+    "n": 61,
+    "flag": 0.0,
+    "median_score": 0.7713250046068933,
+    "auroc": 0.5754401942926533
+   },
+   "3.6-6.2": {
+    "n": 52,
+    "flag": 0.4230769230769231,
+    "median_score": 0.9849708869663889,
+    "auroc": 0.8720311946118398
+   }
+  },
+  "T8b": {
+   "1.3-2.4": {
+    "n": 83,
+    "flag": 0.21686746987951808,
+    "median_score": 0.8819320904070908,
+    "auroc": 0.879252023868344
+   },
+   "2.4-3.6": {
+    "n": 68,
+    "flag": 0.8970588235294118,
+    "median_score": 1.1918561043738451,
+    "auroc": 0.985702614379085
+   },
+   "3.6-6.2": {
+    "n": 49,
+    "flag": 1.0,
+    "median_score": 1.6112794370617531,
+    "auroc": 1.0
+   }
+  }
+ },
+ "nonshape_flag": {
+  "index": 0.13333333333333333,
+  "lognormal": 0.49666666666666665
+ },
+ "diag_spheroid_trained": {
+  "C080": 0.88,
+  "C100": 0.925,
+  "C125": 0.895,
+  "T4a": 0.985,
+  "T4b": 1.0,
+  "T6a": 0.695,
+  "T8a": 0.115,
+  "T8b": 0.685
+ },
+ "diag_shape_held_out": {
+  "C080": 1.0,
+  "C100": 1.0,
+  "C125": 1.0,
+  "T4a": 1.0,
+  "T4b": 1.0,
+  "T6a": 1.0,
+  "T8a": 0.26,
+  "T8b": 1.0
+ },
+ "diag_material_held_out": {
+  "PC": {
+   "spheres": 0.013333333333333334,
+   "nonspherical": 0.9774193548387097,
+   "index_shift": 0.03333333333333333,
+   "lognormal": 0.0,
+   "auroc": 0.9983870967741936
+  },
+  "PET": {
+   "spheres": 0.0,
+   "nonspherical": 0.9870967741935484,
+   "index_shift": 0.0,
+   "lognormal": 0.0,
+   "auroc": 1.0
+  },
+  "PMMA": {
+   "spheres": 0.013333333333333334,
+   "nonspherical": 0.9258064516129032,
+   "index_shift": 0.05,
+   "lognormal": 0.0,
+   "auroc": 0.9939193548387096
+  },
+  "PS": {
+   "spheres": 0.0,
+   "nonspherical": 0.9758064516129032,
+   "index_shift": 0.0,
+   "lognormal": 0.0,
+   "auroc": 0.9991075268817204
+  },
+  "PVC": {
+   "spheres": 0.0,
+   "nonspherical": 0.9790322580645161,
+   "index_shift": 0.0,
+   "lognormal": 0.0,
+   "auroc": 0.9998172043010751
+  }
+ },
+ "chi2": {
+  "threshold": 0.01085036967393431,
+  "mean_s_per_fit": 1.3780473934279547,
+  "1": {
+   "flag": 0.26666666666666666,
+   "auroc": 0.8323333333333334,
+   "median_size_err": 0.009217987247157944
+  },
+  "2": {
+   "flag": 0.7333333333333333,
+   "auroc": 0.9616666666666667,
+   "median_size_err": 0.02991977515627392
+  },
+  "3": {
+   "flag": 0.7,
+   "auroc": 0.9706666666666666,
+   "median_size_err": 0.057190575345121786
+  },
+  "4": {
+   "flag": 0.9333333333333333,
+   "auroc": 0.9886666666666667,
+   "median_size_err": 0.08580666125912484
+  },
+  "5": {
+   "flag": 1.0,
+   "auroc": 0.999,
+   "median_size_err": 0.14397872587417432
+  },
+  "6": {
+   "flag": 1.0,
+   "auroc": 0.9986666666666666,
+   "median_size_err": 0.17734394563145672
+  }
+ },
+ "knn_same_particles": {
+  "1": 0.26666666666666666,
+  "2": 0.9333333333333333,
+  "3": 1.0,
+  "4": 1.0,
+  "5": 1.0,
+  "6": 1.0
+ }
+}

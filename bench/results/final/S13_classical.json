@@ -1,0 +1,122 @@
+{
+ "config": {
+  "polymers": [
+   "PC",
+   "PE",
+   "PET",
+   "PMMA",
+   "PP",
+   "PS",
+   "PVC"
+  ],
+  "index_bands": "materials.INDEX_BAND (default +/-0.01)",
+  "library": "per polymer: train 300 log-spaced 0.1-100 um + 200 log-uniform 0.1-1 um; cal 100 and test 100 log-uniform; CV 1-5 %",
+  "conformal": "normalized (per-tree spread) Mondrian split conformal; finite-sample flag threshold; temperature-calibrated probabilities",
+  "medium": "water 20 C (Daimon 2007)",
+  "wavelengths_nm": [
+   405.0,
+   450.0,
+   520.0,
+   650.0
+  ],
+  "angles": "0-180 deg, simulated 0.04 deg, 0.2 deg pixels",
+  "noise": "2 % per pixel",
+  "pca": 100,
+  "k_neighbors": 10,
+  "false_flag_rate": 0.05,
+  "alpha": 0.1
+ },
+ "n": 70,
+ "chi2_threshold": 0.031069064532448502,
+ "fit": {
+  "median_err": 0.0021903257482419614,
+  "p90_err": 0.03148349096892417,
+  "frac_err_gt_5pct": 0.07142857142857142,
+  "polymer_acc": 0.7428571428571429,
+  "group_acc": 0.9857142857142858,
+  "flag": 0.08571428571428572,
+  "mean_s": 140.84550039087023,
+  "0.1-1": {
+   "n": 24,
+   "median_err": 0.0015056327628392707,
+   "group_acc": 1.0,
+   "polymer_acc": 0.6666666666666666,
+   "frac_err_gt_5pct": 0.0
+  },
+  "1-10": {
+   "n": 22,
+   "median_err": 0.0027669809185671412,
+   "group_acc": 1.0,
+   "polymer_acc": 0.8181818181818182,
+   "frac_err_gt_5pct": 0.0
+  },
+  "10-100": {
+   "n": 24,
+   "median_err": 0.002609205809268822,
+   "group_acc": 0.9583333333333334,
+   "polymer_acc": 0.75,
+   "frac_err_gt_5pct": 0.20833333333333334
+  },
+  "median_s": 35.26963174343109
+ },
+ "ml": {
+  "median_err": 0.003981150942727829,
+  "p90_err": 0.015133184622210222,
+  "frac_err_gt_5pct": 0.0,
+  "polymer_acc": 0.6142857142857143,
+  "group_acc": 0.8714285714285714,
+  "flag": 0.04285714285714286,
+  "mean_s": 0.0020713533673967634,
+  "0.1-1": {
+   "n": 24,
+   "median_err": 0.002554904450494555,
+   "group_acc": 0.75,
+   "polymer_acc": 0.5416666666666666,
+   "frac_err_gt_5pct": 0.0
+  },
+  "1-10": {
+   "n": 22,
+   "median_err": 0.0035532213342197028,
+   "group_acc": 0.9090909090909091,
+   "polymer_acc": 0.6363636363636364,
+   "frac_err_gt_5pct": 0.0
+  },
+  "10-100": {
+   "n": 24,
+   "median_err": 0.008244253367823029,
+   "group_acc": 0.9583333333333334,
+   "polymer_acc": 0.6666666666666666,
+   "frac_err_gt_5pct": 0.0
+  }
+ },
+ "hybrid": {
+  "median_err": 0.003945658911451599,
+  "p90_err": 0.018364080183924093,
+  "frac_err_gt_5pct": 0.0,
+  "polymer_acc": 0.6571428571428571,
+  "group_acc": 0.9571428571428572,
+  "flag": 0.04285714285714286,
+  "mean_s": 2.8967264141355242,
+  "0.1-1": {
+   "n": 24,
+   "median_err": 0.0015056327628392707,
+   "group_acc": 1.0,
+   "polymer_acc": 0.6666666666666666,
+   "frac_err_gt_5pct": 0.0
+  },
+  "1-10": {
+   "n": 22,
+   "median_err": 0.0035532213342197028,
+   "group_acc": 0.9090909090909091,
+   "polymer_acc": 0.6363636363636364,
+   "frac_err_gt_5pct": 0.0
+  },
+  "10-100": {
+   "n": 24,
+   "median_err": 0.008244253367823029,
+   "group_acc": 0.9583333333333334,
+   "polymer_acc": 0.6666666666666666,
+   "frac_err_gt_5pct": 0.0
+  }
+ }
+}

@@ -1,0 +1,39 @@
+regressor  ExtraTrees   err 0.38% p90 1.22% mat 87.7% sub 70.4% flag 7.7% cov 92.1% fit 19s pred 0.90ms  [47s]
+regressor  RandomForest err 0.69% p90 2.36% mat 87.7% sub 70.4% flag 7.5% cov 91.1% fit 40s pred 0.91ms  [136s]
+regressor  HistGB       err 1.12% p90 4.07% mat 87.7% sub 70.4% flag 7.3% cov 90.3% fit 134s pred 1.41ms  [416s]
+regressor  kNN          err 0.57% p90 1.56% mat 87.7% sub 70.4% flag 7.6% cov 90.3% fit 16s pred 1.61ms  [462s]
+regressor  MLP          err 2.41% p90 7.66% mat 87.7% sub 70.4% flag 7.5% cov 92.7% fit 17s pred 1.21ms  [509s]
+regressor  Ridge        err 4.30% p90 11.89% mat 87.7% sub 70.4% flag 8.0% cov 88.7% fit 14s pred 1.25ms  [552s]
+classifier ExtraTrees   err 0.38% p90 1.22% mat 86.5% sub 67.1% flag 7.7% cov 92.1% fit 22s pred 1.92ms  [610s]
+classifier HistGB       err 0.38% p90 1.22% mat 85.7% sub 65.5% flag 7.7% cov 92.1% fit 297s pred 37.69ms  [1255s]
+classifier kNN          err 0.38% p90 1.22% mat 83.8% sub 61.8% flag 7.7% cov 92.1% fit 12s pred 1.13ms  [1286s]
+classifier MLP          err 0.38% p90 1.22% mat 87.7% sub 64.5% flag 7.7% cov 92.1% fit 16s pred 0.69ms  [1324s]
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+/usr/local/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:599: ConvergenceWarning: lbfgs failed to converge after 3000 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=3000).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
+  n_iter_i = _check_optimize_result(
+classifier Logistic     err 0.38% p90 1.22% mat 77.7% sub 41.4% flag 7.7% cov 92.1% fit 16s pred 0.80ms  [1364s]
+pca        10           err 0.53% p90 2.23% mat 87.2% sub 71.1% flag 9.5% cov 91.1% fit 7s pred 0.92ms  [1386s]
+pca        20           err 0.50% p90 1.86% mat 86.3% sub 67.1% flag 8.6% cov 91.5% fit 10s pred 0.97ms  [1413s]
+pca        40           err 0.43% p90 1.44% mat 86.8% sub 67.8% flag 8.4% cov 93.1% fit 14s pred 1.14ms  [1448s]
+pca        100          err 0.35% p90 1.32% mat 88.6% sub 74.0% flag 7.2% cov 93.1% fit 27s pred 1.24ms  [1510s]
+pca        None         err 0.26% p90 0.73% mat 87.7% sub 70.7% flag 7.1% cov 91.0% fit 423s pred 1.46ms  [2362s]
+k          5            err 0.38% p90 1.22% mat 87.7% sub 70.4% flag 6.5% cov 92.1% fit 7s pred 0.44ms  [2381s]
+k          20           err 0.38% p90 1.22% mat 87.7% sub 70.4% flag 7.9% cov 92.1% fit 7s pred 0.43ms  [2400s]
+k          40           err 0.38% p90 1.22% mat 87.7% sub 70.4% flag 6.1% cov 92.1% fit 7s pred 0.38ms  [2418s]
+copies     1            err 0.37% p90 1.21% mat 87.2% sub 68.1% flag 5.9% cov 92.0% fit 3s pred 0.38ms  [2426s]
+copies     5            err 0.36% p90 1.22% mat 86.8% sub 68.4% flag 5.4% cov 90.8% fit 11s pred 0.40ms  [2455s]

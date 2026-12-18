@@ -1,0 +1,12 @@
+{
+ "spheres": {
+  "n": 20,
+  "flagged_fraction": 0.0,
+  "median_size_error": 0.0054
+ },
+ "spheroids_k3": {
+  "n": 20,
+  "flagged_fraction": 0.4,
+  "median_size_error": 0.0714
+ }
+}

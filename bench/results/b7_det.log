@@ -1,0 +1,18 @@
+trained_mult2% mult2% {'median_err': 0.0039, 'material_acc': 0.874, 'flag': 0.07, 'cov_unflagged': 0.9118, 'median_err_unflagged': 0.0039}
+trained_mult2% mult5% {'median_err': 0.0041, 'material_acc': 0.866, 'flag': 0.074, 'cov_unflagged': 0.8985, 'median_err_unflagged': 0.004}
+trained_mult2% 16bit {'median_err': 0.0766, 'material_acc': 0.514, 'flag': 0.662, 'cov_unflagged': 0.8166, 'median_err_unflagged': 0.0035}
+trained_mult2% 12bit {'median_err': 0.0787, 'material_acc': 0.526, 'flag': 0.664, 'cov_unflagged': 0.8393, 'median_err_unflagged': 0.0036}
+trained_mult2% saturated_x10 {'median_err': 0.5249, 'material_acc': 0.38, 'flag': 1.0, 'cov_unflagged': None, 'median_err_unflagged': None}
+trained_mult2% background1% {'median_err': 0.1954, 'material_acc': 0.356, 'flag': 0.782, 'cov_unflagged': 0.8532, 'median_err_unflagged': 0.0027}
+trained_mult2% offset+0.2deg {'median_err': 0.0959, 'material_acc': 0.498, 'flag': 0.684, 'cov_unflagged': 0.8038, 'median_err_unflagged': 0.0035}
+trained_mult2% offset-0.2deg {'median_err': 0.0669, 'material_acc': 0.514, 'flag': 0.658, 'cov_unflagged': 0.8012, 'median_err_unflagged': 0.004}
+trained_detector16 mult2% {'median_err': 0.182, 'material_acc': 0.526, 'flag': 0.696, 'cov_unflagged': 0.9013, 'median_err_unflagged': 0.0032}
+trained_detector16 mult5% {'median_err': 0.1819, 'material_acc': 0.516, 'flag': 0.696, 'cov_unflagged': 0.875, 'median_err_unflagged': 0.0031}
+trained_detector16 16bit {'median_err': 0.0039, 'material_acc': 0.756, 'flag': 0.074, 'cov_unflagged': 0.9417, 'median_err_unflagged': 0.0038}
+trained_detector16 12bit {'median_err': 0.0055, 'material_acc': 0.782, 'flag': 0.262, 'cov_unflagged': 0.8889, 'median_err_unflagged': 0.0041}
+trained_detector16 saturated_x10 {'median_err': 0.6449, 'material_acc': 0.52, 'flag': 1.0, 'cov_unflagged': None, 'median_err_unflagged': None}
+trained_detector16 background1% {'median_err': 0.093, 'material_acc': 0.53, 'flag': 0.786, 'cov_unflagged': 0.8879, 'median_err_unflagged': 0.0034}
+trained_detector16 offset+0.2deg {'median_err': 0.0078, 'material_acc': 0.694, 'flag': 0.496, 'cov_unflagged': 0.8889, 'median_err_unflagged': 0.0034}
+trained_detector16 offset-0.2deg {'median_err': 0.0079, 'material_acc': 0.71, 'flag': 0.504, 'cov_unflagged': 0.8952, 'median_err_unflagged': 0.0031}
+detector done 50 s
+done 50 s

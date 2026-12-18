@@ -1,0 +1,7 @@
+seed 0 {'median_err': 0.0038, 'material_acc': 0.86, 'flag': 0.078, 'cov_unflagged': 0.9089, 'median_err_unflagged': 0.0036, 'coverage_all': 0.906}
+seed 1 {'median_err': 0.0039, 'material_acc': 0.878, 'flag': 0.074, 'cov_unflagged': 0.9201, 'median_err_unflagged': 0.0038, 'coverage_all': 0.91}
+seed 2 {'median_err': 0.0037, 'material_acc': 0.876, 'flag': 0.078, 'cov_unflagged': 0.9349, 'median_err_unflagged': 0.0036, 'coverage_all': 0.922}
+seed 3 {'median_err': 0.0041, 'material_acc': 0.868, 'flag': 0.076, 'cov_unflagged': 0.9351, 'median_err_unflagged': 0.004, 'coverage_all': 0.93}
+seed 4 {'median_err': 0.0034, 'material_acc': 0.878, 'flag': 0.078, 'cov_unflagged': 0.9262, 'median_err_unflagged': 0.0034, 'coverage_all': 0.91}
+seeds done 79 s
+done 79 s

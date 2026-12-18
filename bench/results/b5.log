@@ -1,0 +1,19 @@
+spheres 39 s
+polydisperse library profiles (3250, 4, 361) 40 s
+non-shape sets 42 s
+|k| 0 n 250 flag 0.040 median size err 0.0008 auroc nan
+|k| 1 n 500 flag 0.866 median size err 0.0060 auroc 0.977
+|k| 2 n 500 flag 1.000 median size err 0.0205 auroc 1.000
+|k| 3 n 500 flag 1.000 median size err 0.0410 auroc 1.000
+|k| 4 n 500 flag 1.000 median size err 0.0610 auroc 1.000
+|k| 5 n 500 flag 1.000 median size err 0.0872 auroc 1.000
+|k| 6 n 500 flag 1.000 median size err 0.0990 auroc 1.000
+index flag 0.483
+lognormal flag 0.920
+perturbations 71 s
+held out PC {'auroc_spheroid_vs_sphere': 1.0, 'p_spheres': 0.038, 'p_spheroids_k1': 0.895, 'p_spheroids_k2plus': 0.985, 'p_index_shift': 0.102, 'p_lognormal': 0.088, 'rate_spheres': 0.0, 'rate_spheroids': 1.0, 'rate_k1': 1.0, 'rate_index_shift': 0.017, 'rate_lognormal': 0.0, 'p_lognormal_source': 0.075}
+held out PET {'auroc_spheroid_vs_sphere': 1.0, 'p_spheres': 0.026, 'p_spheroids_k1': 0.948, 'p_spheroids_k2plus': 0.984, 'p_index_shift': 0.113, 'p_lognormal': 0.084, 'rate_spheres': 0.0, 'rate_spheroids': 1.0, 'rate_k1': 1.0, 'rate_index_shift': 0.0, 'rate_lognormal': 0.0, 'p_lognormal_source': 0.082}
+held out PMMA {'auroc_spheroid_vs_sphere': 1.0, 'p_spheres': 0.02, 'p_spheroids_k1': 0.723, 'p_spheroids_k2plus': 0.768, 'p_index_shift': 0.254, 'p_lognormal': 0.088, 'rate_spheres': 0.0, 'rate_spheroids': 0.968, 'rate_k1': 0.85, 'rate_index_shift': 0.15, 'rate_lognormal': 0.0, 'p_index_source': 0.138, 'p_lognormal_source': 0.119}
+held out PS {'auroc_spheroid_vs_sphere': 1.0, 'p_spheres': 0.04, 'p_spheroids_k1': 0.918, 'p_spheroids_k2plus': 0.985, 'p_index_shift': 0.09, 'p_lognormal': 0.073, 'rate_spheres': 0.0, 'rate_spheroids': 1.0, 'rate_k1': 1.0, 'rate_index_shift': 0.0, 'rate_lognormal': 0.0, 'p_index_source': 0.038, 'p_lognormal_source': 0.07}
+held out PVC {'auroc_spheroid_vs_sphere': 1.0, 'p_spheres': 0.012, 'p_spheroids_k1': 0.927, 'p_spheroids_k2plus': 0.963, 'p_index_shift': 0.147, 'p_lognormal': 0.083, 'rate_spheres': 0.0, 'rate_spheroids': 1.0, 'rate_k1': 1.0, 'rate_index_shift': 0.0, 'rate_lognormal': 0.0, 'p_lognormal_source': 0.086}
+done 78 s

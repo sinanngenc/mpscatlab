@@ -1,0 +1,10 @@
+table 4 s
+fits 784 s mean s 1.507534485909997
+|k| 0 chi2 flag 0.760 auroc nan size err 0.0008
+|k| 1 chi2 flag 1.000 auroc 0.920 size err 0.0061
+|k| 2 chi2 flag 1.000 auroc 0.991 size err 0.0214
+|k| 3 chi2 flag 1.000 auroc 0.999 size err 0.0697
+|k| 4 chi2 flag 1.000 auroc 1.000 size err 0.0820
+|k| 5 chi2 flag 1.000 auroc 1.000 size err 0.1490
+|k| 6 chi2 flag 1.000 auroc 1.000 size err 0.2545
+done 784 s

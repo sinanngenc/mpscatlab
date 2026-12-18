@@ -1,0 +1,61 @@
+{
+ "config": {
+  "polymers": [
+   "PC",
+   "PE",
+   "PET",
+   "PMMA",
+   "PP",
+   "PS",
+   "PVC"
+  ],
+  "index_bands": "materials.INDEX_BAND (default +/-0.01)",
+  "library": "per polymer: train 300 log-spaced 0.1-100 um + 200 log-uniform 0.1-1 um; cal 100 and test 100 log-uniform; CV 1-5 %",
+  "conformal": "normalized (per-tree spread) Mondrian split conformal; finite-sample flag threshold; temperature-calibrated probabilities",
+  "medium": "water 20 C (Daimon 2007)",
+  "wavelengths_nm": [
+   405.0,
+   450.0,
+   520.0,
+   650.0
+  ],
+  "angles": "0-180 deg, simulated 0.04 deg, 0.2 deg pixels",
+  "noise": "2 % per pixel",
+  "pca": 100,
+  "k_neighbors": 10,
+  "false_flag_rate": 0.05,
+  "alpha": 0.1
+ },
+ "hardware": {
+  "cpu": "x86_64",
+  "cores": 2,
+  "python": "3.13.18"
+ },
+ "forward_s_per_profile": {
+  "jit": {
+   "0.1": 0.003043571056228497,
+   "1": 0.007914280806318511,
+   "10": 0.043239178595769694,
+   "100": 0.3568527128330364,
+   "coated_10um": 0.08303325100132497
+  },
+  "pure_python": {
+   "0.1": 0.2000557591818506,
+   "1": 0.39795255133321916,
+   "10": 1.7034704474990576,
+   "100": 14.601469795001321,
+   "coated_10um": 0.08209310599704622
+  }
+ },
+ "train_subset_s": {
+  "n_particles": 420,
+  "seconds": 80.08012986183167,
+  "estimated_default_s": 800.8012986183167
+ },
+ "ensemble_kernel_build_s": 56.54813551902771,
+ "ensemble_invert_s": 0.029030323028564453,
+ "inverter_fit_s": 11.284747409820557,
+ "inverter_predict_ms": 0.39450107301984516,
+ "classical_fit_mean_s": 140.84550039087023,
+ "classical_fit_median_s": 35.26963174343109
+}

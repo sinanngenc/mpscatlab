@@ -1,0 +1,77 @@
+{
+ "config": {
+  "polymers": [
+   "PC",
+   "PE",
+   "PET",
+   "PMMA",
+   "PP",
+   "PS",
+   "PVC"
+  ],
+  "index_bands": "materials.INDEX_BAND (default +/-0.01)",
+  "library": "per polymer: train 300 log-spaced 0.1-100 um + 200 log-uniform 0.1-1 um; cal 100 and test 100 log-uniform; CV 1-5 %",
+  "conformal": "normalized (per-tree spread) Mondrian split conformal; finite-sample flag threshold; temperature-calibrated probabilities",
+  "medium": "water 20 C (Daimon 2007)",
+  "wavelengths_nm": [
+   405.0,
+   450.0,
+   520.0,
+   650.0
+  ],
+  "angles": "0-180 deg, simulated 0.04 deg, 0.2 deg pixels",
+  "noise": "2 % per pixel",
+  "pca": 100,
+  "k_neighbors": 10,
+  "false_flag_rate": 0.05,
+  "alpha": 0.1
+ },
+ "all": {
+  "n520_median_abs_err": 0.0027780419083087704,
+  "n520_p90_abs_err": 0.010159316955964504,
+  "coverage": 0.9771428571428571
+ },
+ "0.1-1": {
+  "n520_median_abs_err": 0.005409338173078204,
+  "n520_p90_abs_err": 0.020590391900464234,
+  "coverage": 0.9688888888888889
+ },
+ "1-10": {
+  "n520_median_abs_err": 0.002799003226928387,
+  "n520_p90_abs_err": 0.007507208923319885,
+  "coverage": 0.9747899159663865
+ },
+ "10-100": {
+  "n520_median_abs_err": 0.001697102597540745,
+  "n520_p90_abs_err": 0.004271059275816749,
+  "coverage": 0.9873417721518988
+ },
+ "PC": {
+  "n520_median_abs_err": 0.0022637361474792117,
+  "coverage": 0.99
+ },
+ "PE": {
+  "n520_median_abs_err": 0.0034776501691121675,
+  "coverage": 0.93
+ },
+ "PET": {
+  "n520_median_abs_err": 0.0026900921936380273,
+  "coverage": 1.0
+ },
+ "PMMA": {
+  "n520_median_abs_err": 0.003158719824920775,
+  "coverage": 0.95
+ },
+ "PP": {
+  "n520_median_abs_err": 0.0022530289675726234,
+  "coverage": 0.99
+ },
+ "PS": {
+  "n520_median_abs_err": 0.0027663683444151266,
+  "coverage": 0.99
+ },
+ "PVC": {
+  "n520_median_abs_err": 0.0027748836376209063,
+  "coverage": 0.99
+ }
+}

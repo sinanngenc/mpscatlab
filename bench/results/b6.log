@@ -1,0 +1,23 @@
+d    0.1  sd(d)/d 2.01e-02  sd(n520) 2.06e-02  sd(cv) 5.64e-02
+d    0.2  sd(d)/d 2.48e-04  sd(n520) 1.30e-03  sd(cv) 1.93e-04
+d    0.3  sd(d)/d 6.80e-05  sd(n520) 1.77e-04  sd(cv) 1.53e-04
+d    0.5  sd(d)/d 5.54e-05  sd(n520) 1.16e-04  sd(cv) 8.08e-05
+d    1.0  sd(d)/d 5.93e-05  sd(n520) 4.78e-05  sd(cv) 5.99e-05
+d    2.0  sd(d)/d 5.93e-05  sd(n520) 2.24e-05  sd(cv) 5.21e-05
+d    5.0  sd(d)/d 1.10e-05  sd(n520) 1.82e-05  sd(cv) 4.36e-06
+d   10.0  sd(d)/d 2.59e-06  sd(n520) 1.95e-06  sd(cv) 2.04e-06
+d   20.0  sd(d)/d 1.56e-06  sd(n520) 2.81e-06  sd(cv) 1.42e-06
+d   50.0  sd(d)/d 7.00e-07  sd(n520) 8.58e-07  sd(cv) 9.97e-07
+d  100.0  sd(d)/d 6.13e-07  sd(n520) 5.39e-07  sd(cv) 8.80e-07
+d    0.1  min pair PC-PS 1.17 sigma  median 3.94
+d    0.2  min pair PC-PS 55.53 sigma  median 167.47
+d    0.3  min pair PC-PS 39.86 sigma  median 349.21
+d    0.5  min pair PC-PS 72.04 sigma  median 648.85
+d    1.0  min pair PC-PS 155.17 sigma  median 1449.18
+d    2.0  min pair PC-PS 193.19 sigma  median 2634.11
+d    5.0  min pair PC-PS 542.98 sigma  median 1839.96
+d   10.0  min pair PC-PS 599.36 sigma  median 2089.80
+d   20.0  min pair PC-PS 860.88 sigma  median 2515.83
+d   50.0  min pair PC-PS 1010.61 sigma  median 2910.69
+d  100.0  min pair PC-PS 936.80 sigma  median 2943.97
+done 1035 s

@@ -1,0 +1,13 @@
+id,true_polymer,true_diameter_um,diameter_um,interval90_low_um,interval90_high_um,polymer,polymer_set,index_group,group_set,mismatch_flag
+1,PS,1.5,1.5024,1.4675,1.5381,PS,PS,high (aromatic),high (aromatic),0
+2,PS,4.0,3.9704,3.9201,4.0214,PS,PS,high (aromatic),high (aromatic),0
+3,PS,12.0,12.1169,11.679,12.5711,PS,PS,high (aromatic),high (aromatic),0
+4,PMMA,1.2,1.2167,1.1686,1.2667,PMMA,PMMA,low,low,0
+5,PMMA,3.3,3.2939,3.2476,3.3409,PMMA,PMMA,low,low,0
+6,PMMA,8.0,8.007,7.7852,8.2351,PMMA,PMMA,low,low,0
+7,PMMA,18.0,17.6183,17.3241,17.9175,PMMA,PMMA,low,low,0
+8,PE,2.0,1.9833,1.91,2.0593,PE,PE,mid,mid,0
+9,PE,5.5,5.411,5.2669,5.559,PE,PE,mid,mid,0
+10,PE,15.0,14.6631,14.2281,15.1114,PE,PE,mid,mid,0
+11,PS,6.5,6.477,6.194,6.773,PS,PS,high (aromatic),high (aromatic),1
+12,PE,9.0,9.1668,8.946,9.393,PE,PE,mid,mid,0

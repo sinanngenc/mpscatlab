@@ -1,0 +1,38 @@
+{
+ "retrieved": {
+  "effective_radius_um": 1.1937343270920469,
+  "effective_variance": 0.8743058134984564,
+  "volume_median_radius_um": 1.4805403153184458,
+  "residual_rms_sigma": 1.2621905217906721,
+  "chi2_per_point_F11": 2.2651537892810745,
+  "rms_log_dev_per_wavelength": [
+   0.03986104382620579,
+   0.054463717624705685,
+   0.061475996768943275
+  ]
+ },
+ "reference_providers_fit": {
+  "radius_geometric_mean_um": 0.8,
+  "geometric_sd": 1.5,
+  "m": 1.33,
+  "effective_radius_um": 1.2066661794740532,
+  "effective_variance": 0.17868799811664715,
+  "volume_median_radius_um": 1.3100460776397598,
+  "chi2_per_point_F11": 7.465352952295285,
+  "rms_log_dev_per_wavelength": [
+   0.06348248404054788,
+   0.09661030605293912,
+   0.053384520003173015
+  ]
+ },
+ "kernel": {
+  "material": "water (Daimon 2007)",
+  "medium": "air",
+  "d_range_um": [
+   0.2,
+   20.0
+  ],
+  "cells": 60
+ },
+ "seconds": 0.24498987197875977
+}
