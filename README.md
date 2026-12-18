@@ -1,5 +1,7 @@
 # MPScatLab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25372453.svg)](https://doi.org/10.5281/zenodo.25372453)
+
 Open-source Python engine for the forward simulation and machine-learning inversion of multi-wavelength
 angular light scattering by microplastic particles: Mie (homogeneous and coated spheres, size
 distributions), precomputed T-matrix libraries for non-spherical particles, size / polymer / index-group
@@ -101,3 +103,8 @@ codes (NASA GISS), whose terms allow not-for-profit research use with acknowledg
 the package only reads the libraries. An MIT-licensed redistribution of the same codes, for which the
 non-profit restriction was dropped with M. I. Mishchenko's permission, is part of pytmatrix
 (J. Leinonen) and can regenerate them.
+
+## Citation
+If you use MPScatLab, please cite the software archive: S. Genc, MPScatLab: angular light scattering engine
+for microplastic characterization, version 0.14.0, Zenodo (2026), doi:10.5281/zenodo.25372453
+(see also `CITATION.cff`).
