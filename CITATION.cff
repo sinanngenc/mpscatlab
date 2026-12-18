@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "MPScatLab: angular light scattering engine for microplastic characterization"
 version: 0.14.0
+doi: 10.5281/zenodo.25372453
+date-released: 2026-12-18
+repository-code: "https://github.com/sinanngenc/mpscatlab"
 license: MIT
 authors:
   - family-names: Genc
